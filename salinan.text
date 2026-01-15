@@ -1,8 +1,0 @@
-document.getElementById("todoform").addEventListener("submit", function(e) {
-         e.preventDefault();
-
-         tambahTugas();
-      })
-
-<input class="p-2 bg-green-400 text-white rounded-md" type="submit" value="Tambah +">
-<h1 class=" text-2xl font-semibold text-slate-700 pb-6 text-center">Sitem Form To Do List <br><p class=" text-xl font-medium">Dengan Enter <span class="text-green-500">(Efisien Klick)</span></p></h1>
