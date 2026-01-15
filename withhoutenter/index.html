@@ -3,6 +3,7 @@
    <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
       <script src="https://cdn.tailwindcss.com"></script>
       <script>
          tailwind.config = {
@@ -74,11 +75,41 @@
 
          // sistem inputan tampil pada list
          function tambahTugas() {
+            swalTheme({
+               icon: "success",
+               title: "Berhasil!",
+               text: "Tugas berhasil ditambahkan 🎉",
+               timer: 1500,
+               showConfirmButton: false,
+            });
             const input = document.getElementById("taskInput");
             const taskText = input.value.trim();
 
             if (taskText === "") {
-               alert("Tolong masukkan tugas!");
+               swalTheme({
+                  icon: "warning",
+                  title: "Tugas tidak valid",
+                  text: "Tugas harus diisi dulu bre 🤨",
+                  confirmButtonText: "Oke bre 👍",
+               });
+               return;
+            }
+
+            if (taskText.length < 3) {
+               swalTheme({
+                  icon: "warning",
+                  title: "Tugas tidak valid",
+                  text: "Tugas harus minimal 3 karakter 🤨",
+                  confirmButtonText: "Oke bre 👍",
+               });
+               return;
+            } else if (taskText.length > 10) {
+               swalTheme({
+                  icon: "warning",
+                  title: "Tugas tidak valid",
+                  text: "Tugas harus maximal 10 karakter 🤨",
+                  confirmButtonText: "Oke bre 👍",
+               });
                return;
             }
 
@@ -100,10 +131,22 @@
             btnHapus.className = "text-red-500 font-bold hover:text-red-700 transition-colors duration-500 ease-in-out";
 
             btnHapus.onclick = () => {
-               li.remove();
-               // update jumlah list setelah dihapus
-               let jumlahList = document.getElementById("taskList").children.length;
-               document.getElementById("jumlahList").textContent = jumlahList;
+               swalTheme({
+                  title: "Yakin bre?",
+                  text: `Tugas "${taskText}" bakal dihapus!🤔`,
+                  icon: "warning",
+                  showCancelButton: true,
+                  confirmButtonText: "Ya, hapus!",
+                  cancelButtonText: "Batal",
+               }).then(result => {
+                  if (result.isConfirmed) {
+                     li.remove();
+                     Swal.fire("Terhapus!", `Tugas "${taskText}" berhasil dihapus👍😉`, "success");
+                     // update jumlah list setelah dihapus
+                     let jumlahList = document.getElementById("taskList").children.length;
+                     document.getElementById("jumlahList").textContent = jumlahList;
+                  }
+               });
             };
 
             wrapper.appendChild(textList);
@@ -139,6 +182,19 @@
 
             toggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
          });
+
+         // sistem ganti tema gelap untuk alert
+         function swalTheme(options) {
+            const isDark = document.documentElement.classList.contains("dark");
+
+            return Swal.fire({
+               background: isDark ? "#0f172a" : "#ffffff",
+               color: isDark ? "#f8fafc" : "#020617",
+               confirmButtonColor: isDark ? "#38bdf8" : "#2563eb",
+               cancelButtonColor: isDark ? "#ef4444" : "#d33",
+               ...options,
+            });
+         }
       </script>
    </body>
 </html>
